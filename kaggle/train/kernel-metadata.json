@@ -1,0 +1,15 @@
+{
+  "id": "wadidoank/komik-benian-sdxl-lora",
+  "title": "komik-benian-sdxl-lora",
+  "code_file": "kaggle_train_sdxl_lora.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["wadidoank/komik-dataset"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

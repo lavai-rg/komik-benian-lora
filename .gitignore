@@ -1,0 +1,7 @@
+images/
+hasil/
+lora-hasil/
+komik-dataset/
+komik-dataset.zip
+*.safetensors
+__pycache__/
