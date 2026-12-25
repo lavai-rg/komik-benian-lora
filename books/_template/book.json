@@ -1,0 +1,15 @@
+{
+  "slug": "judul-buku-huruf-kecil",
+  "title": "JUDUL BUKU",
+  "subtitle": "Subjudul (boleh kosong)",
+  "author": "Nama Penulis",
+  "genre": "genre dalam bahasa Inggris, mis. fantasy adventure",
+  "mood": "suasana, mis. mysterious, hopeful",
+  "palette": "palet warna, mis. warm golden dusk palette",
+  "setting": "latar tempat dan waktu, bahasa Inggris",
+  "scenes": [
+    "adegan visual 1 yang layak jadi sampul, bahasa Inggris",
+    "adegan visual 2",
+    "adegan visual 3"
+  ]
+}

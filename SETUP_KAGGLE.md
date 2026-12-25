@@ -60,3 +60,18 @@ Hasil: file `.safetensors` di `lora-hasil/out/`.
 - Kuota GPU gratis sekitar 30 jam per minggu. Run yang gagal tetap memakai kuota.
 - Sesi notebook maksimal 12 jam.
 - Jangan membagikan token. Cabut token di Settings > API jika bocor.
+
+## Alur untuk banyak buku (setelah LoRA jadi)
+Satu LoRA dipakai untuk semua buku. Tiap buku hanya butuh satu file `books/<slug>/book.json`.
+
+1. **Tambah buku.** Unggah ebook ke Kiro (atau salin `books/_template/book.json`). Kiro membaca ceritanya dan mengisi
+   genre, suasana, palet warna, latar, dan 3 sampai 6 adegan visual, lalu menyimpan `books/<slug>/book.json`.
+2. **Cek dan koreksi.** Periksa adegannya; ubah bila kurang pas.
+3. **Dorong ke GitHub** supaya notebook Kaggle bisa membacanya.
+4. **Unggah LoRA** (file `.safetensors`) sebagai dataset Kaggle `komik-lora` (sekali saja).
+5. **Jalankan** `kaggle/covers/make_covers.ipynb` dengan `BOOKS = ['slug-1', 'slug-2', ...]`.
+   Hasil: `covers.zip` berisi sampul jadi dan seni polos (tanpa teks) untuk tiap buku.
+6. **Pilih varian terbaik** per buku. Untuk mengubah tata letak teks tanpa menjalankan GPU lagi:
+   `python preview_layout.py art.png books/<slug>/book.json out.png`
+
+Tes: `python -m unittest discover -s tests -t .` (butuh Pillow).
