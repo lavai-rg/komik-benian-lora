@@ -5,7 +5,7 @@ cells=[
 md("""# Buat gambar dataset gaya komik (SDXL)
 Accelerator = GPU, Internet = On. Prompt diambil dari GitHub (lavai-rg/komik-benian-lora).
 Gambar disimpan ke `/kaggle/working/images` dan di-zip ke `images.zip`.
-Bisa dijalankan ulang: gambar yang sudah ada dilewati."""),
+Atur LIMIT di sel kedua (40 untuk uji coba, None untuk semua). Bisa dijalankan ulang: gambar yang sudah ada dilewati."""),
 code("""
 !pip install -q diffusers transformers accelerate safetensors
 """),
@@ -17,7 +17,11 @@ import urllib.request
 URL = 'https://raw.githubusercontent.com/lavai-rg/komik-benian-lora/main/prompts.csv'
 CSV = '/kaggle/working/prompts.csv'
 urllib.request.urlretrieve(URL, CSV)
+LIMIT = 40  # jumlah gambar yang dibuat; None = semua prompt
 rows = list(csv.DictReader(open(CSV, encoding='utf-8')))
+if LIMIT is not None:
+    # ambil prompt yang tersebar merata agar semua jenis subjek terwakili
+    rows = [rows[int(i * len(rows) / LIMIT)] for i in range(min(LIMIT, len(rows)))]
 print(len(rows), 'prompt dari', CSV)
 
 # VAE fp16-fix mencegah gambar hitam/NaN pada fp16
