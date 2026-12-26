@@ -55,6 +55,17 @@ SUBJECTS = [
     "a swamp with twisted trees and floating lights",
     "a mountain pass with a lone horse and rider",
     "a cabin by a lake at dawn with mist",
+    # rumah kolonial, bulan purnama, interior gelap (untuk buku bertema rumah tua)
+    "an abandoned Dutch colonial house at night under a huge full moon",
+    "a row of three old colonial houses on a quiet street at night",
+    "an overgrown backyard with old mango trees under a full moon",
+    "a long narrow corridor in an old building with a flickering light",
+    "a teenage girl with a phone flashlight in a dark room",
+    "a tall figure standing in a doorway, only a silhouette",
+    "a pale procession of people carrying mattresses walking through a garden at night",
+    "an old leather notebook and a rusty tin box on the ground at night",
+    "a dusty wooden counter in an empty old office at night",
+    "a tall window with moonlight and a shadow outside",
 ]
 
 rows = []
