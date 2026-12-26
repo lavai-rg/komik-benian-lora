@@ -32,7 +32,7 @@ kaggle kernels push -p kaggle/gen
 kaggle kernels status wadidoank/komik-benian-gen-images
 kaggle kernels output wadidoank/komik-benian-gen-images -p hasil
 ```
-Perkiraan waktu: 1 jam atau lebih untuk 80 gambar. Kalau sesi habis, jalankan ulang; gambar yang ada dilewati.
+Perkiraan waktu: 1 jam atau lebih untuk 100 gambar. Kalau sesi habis, jalankan ulang; gambar yang ada dilewati.
 
 ## 4. Kurasi
 Unzip `images.zip`, lihat semua gambar, buang yang gayanya melenceng atau cacat.
