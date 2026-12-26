@@ -1,4 +1,6 @@
-"""Susun prompt seni sampul dari spesifikasi buku."""
+"""Susun prompt seni sampul dari spesifikasi buku.
+
+Urutan bagian: yang terpenting di depan, karena model hanya membaca sekitar 77 token pertama."""
 from __future__ import annotations
 
 import zlib
@@ -51,8 +53,8 @@ def build_cover_prompts(book: Book, variants: int) -> list[CoverPrompt]:
             for variant in range(variants):
                 prompts.append(CoverPrompt(
                     id=f"{book.slug}_s{scene_index:02d}_c{comp_index}_v{variant}",
-                    prompt=f"{TRIGGER}, {scene}, {book.setting}, {book.genre}, {book.mood}, "
-                           f"{book.palette}, {STYLE}, {composition}",
+                    prompt=f"{TRIGGER}, {scene}, {book.palette}, {STYLE}, {composition}, "
+                           f"{book.setting}, {book.genre}, {book.mood}",
                     negative=NEGATIVE,
                     seed=base + len(prompts),
                 ))
