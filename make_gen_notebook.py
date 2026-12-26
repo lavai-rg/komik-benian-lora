@@ -19,9 +19,9 @@ CSV = '/kaggle/working/prompts.csv'
 urllib.request.urlretrieve(URL, CSV)
 LIMIT = 40  # jumlah gambar yang dibuat; None = semua prompt
 rows = list(csv.DictReader(open(CSV, encoding='utf-8')))
-if LIMIT is not None:
+if LIMIT is not None and LIMIT < len(rows):
     # ambil prompt yang tersebar merata agar semua jenis subjek terwakili
-    rows = [rows[int(i * len(rows) / LIMIT)] for i in range(min(LIMIT, len(rows)))]
+    rows = [rows[int(i * len(rows) / LIMIT)] for i in range(LIMIT)]
 print(len(rows), 'prompt dari', CSV)
 
 # VAE fp16-fix mencegah gambar hitam/NaN pada fp16
