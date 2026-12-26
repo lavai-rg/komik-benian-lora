@@ -7,12 +7,13 @@ from dataclasses import dataclass
 from coverlib.book import Book
 
 TRIGGER = "bnkomik"
-STYLE = "European graphic novel illustration, bold ink outlines, painterly digital colors, cover art"
+STYLE = ("Franco-Belgian comic book cover illustration, confident black ink linework with fine hatching, "
+         "flat gouache colors, semi-realistic proportions, dramatic cinematic lighting, detailed environment")
 COMPOSITIONS = (
     "wide cover composition, empty sky area at the top",
     "medium shot, centered subject, empty area at the top",
 )
-NEGATIVE = "photograph, 3d render, text, watermark, signature, border, frame, blurry, lowres"
+NEGATIVE = "photograph, 3d render, anime, chibi, text, watermark, signature, border, frame, blurry, lowres"
 MAX_VARIANTS = 8
 
 

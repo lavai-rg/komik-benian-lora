@@ -1,16 +1,22 @@
-"""Buat prompts.csv: daftar prompt untuk membuat dataset LoRA gaya komik.
+"""Buat prompts.csv: daftar prompt untuk membuat dataset LoRA bergaya komik thriller Eropa.
 
 Kolom: id, caption, prompt
-- prompt  : dipakai di ComfyUI/Forge untuk membuat gambar (subjek + gaya).
-- caption : dipakai untuk melatih LoRA (kata pemicu + subjek saja, tanpa gaya),
-            supaya LoRA mempelajari gaya sebagai ciri tetap.
+- prompt  : dipakai untuk membuat gambar (subjek + bidikan + palet + gaya bersama).
+- caption : dipakai untuk melatih LoRA (kata pemicu + subjek + bidikan + palet, tanpa gaya),
+            supaya LoRA mempelajari gaya sebagai ciri tetap dan palet bisa dipilih saat dipakai.
 """
 import csv
 
-TRIGGER = "bnkomik"
-STYLE = ("European graphic novel illustration, bold ink outlines, painterly digital colors, "
-         "muted teal and green night palette, dramatic moody lighting, detailed background")
+from coverlib.prompts import STYLE, TRIGGER
+
 SHOTS = ["wide shot", "medium shot"]
+PALETTES = [
+    "dominant crimson red color wash",
+    "dominant olive green color wash",
+    "warm amber and burnt orange with deep blue shadows",
+    "dominant teal and indigo night color wash",
+    "muted ochre and sepia brown color wash",
+]
 
 SUBJECTS = [
     # tema cerita: kebun kopi, hutan, pondok
@@ -68,19 +74,25 @@ SUBJECTS = [
     "a tall window with moonlight and a shadow outside",
 ]
 
-rows = []
-n = 0
-for s in SUBJECTS:
-    for shot in SHOTS:
-        n += 1
-        rows.append({
-            "id": f"img_{n:03d}",
-            "caption": f"{TRIGGER}, {s}, {shot}",
-            "prompt": f"{s}, {shot}, {STYLE}",
-        })
 
-with open("prompts.csv", "w", newline="", encoding="utf-8") as f:
-    w = csv.DictWriter(f, fieldnames=["id", "caption", "prompt"])
-    w.writeheader()
-    w.writerows(rows)
-print(f"{len(rows)} prompt ditulis ke prompts.csv")
+def build_rows() -> list[dict[str, str]]:
+    """Gabungkan subjek x bidikan, dengan palet bergilir agar tiap palet terwakili merata."""
+    rows: list[dict[str, str]] = []
+    for subject in SUBJECTS:
+        for shot in SHOTS:
+            palette = PALETTES[len(rows) % len(PALETTES)]
+            rows.append({
+                "id": f"img_{len(rows) + 1:03d}",
+                "caption": f"{TRIGGER}, {subject}, {shot}, {palette}",
+                "prompt": f"{subject}, {shot}, {palette}, {STYLE}",
+            })
+    return rows
+
+
+if __name__ == "__main__":
+    rows = build_rows()
+    with open("prompts.csv", "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=["id", "caption", "prompt"])
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"{len(rows)} prompt ditulis ke prompts.csv")
