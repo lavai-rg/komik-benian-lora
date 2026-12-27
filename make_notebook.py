@@ -7,13 +7,26 @@ md("""# Latih LoRA gaya komik (SDXL) di Kaggle
 Pengaturan notebook: Accelerator = GPU P100, Internet = On, tambahkan dataset `komik-dataset` lewat Add Data.
 Belum diuji di sini. Jalankan sel satu per satu dan baca error-nya."""),
 code("""
-import glob, os
-# Cari folder dataset (berisi subfolder berawalan angka, mis. 05_komik)
-cands=[os.path.dirname(p) for p in glob.glob('/kaggle/input/**/[0-9][0-9]_*', recursive=True) if os.path.isdir(p)]
-assert cands, 'Dataset tidak ditemukan. Cek Add Data.'
-TRAIN_DIR=sorted(set(cands))[0]
+import glob, os, shutil
+# Kaggle bisa membongkar zip dataset tanpa folder 05_komik, jadi gambar dicari di mana pun
+# lalu disusun ulang ke folder kohya <repeats>_komik.
+INPUT_DIR='/kaggle/input'
+REPEATS=5
+EXTS=('.png','.jpg','.jpeg','.webp')
+print('Isi', INPUT_DIR, ':', sorted(os.listdir(INPUT_DIR)) if os.path.isdir(INPUT_DIR) else 'tidak ada')
+imgs=sorted(p for p in glob.glob(INPUT_DIR+'/**/*', recursive=True)
+            if p.lower().endswith(EXTS) and os.path.isfile(os.path.splitext(p)[0]+'.txt'))
+assert imgs, 'Gambar dengan caption .txt tidak ditemukan di /kaggle/input. Cek Add Data.'
+names=[os.path.basename(p) for p in imgs]
+assert len(names)==len(set(names)), 'Ada nama gambar ganda di dataset.'
+TRAIN_DIR='/tmp/train'
+dst=f'{TRAIN_DIR}/{REPEATS:02d}_komik'
+os.makedirs(dst, exist_ok=True)
+for p in imgs:
+    shutil.copy2(p, dst)
+    shutil.copy2(os.path.splitext(p)[0]+'.txt', dst)
 print('TRAIN_DIR =', TRAIN_DIR)
-print(len(glob.glob(TRAIN_DIR+'/*/*.txt')), 'file caption')
+print(len(glob.glob(dst+'/*.txt')), 'file caption')
 """),
 code("""
 %cd /kaggle/working
