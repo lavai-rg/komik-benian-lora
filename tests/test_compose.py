@@ -39,6 +39,16 @@ class ComposeCoverTest(unittest.TestCase):
         cover = compose_cover(art, book, FONT, size=(800, 1200))
         self.assertEqual(cover.size, (800, 1200))
 
+    def test_long_subtitle_stays_inside_cover(self) -> None:
+        book = parse_book({"slug": "a", "title": "A", "subtitle": "A Very Long Subtitle " * 4,
+                           "genre": "g", "mood": "m", "palette": "p", "setting": "s", "scenes": ["x"]})
+        art = Image.new("RGB", (800, 1200), (255, 255, 255))
+        cover = compose_cover(art, book, FONT, size=(800, 1200))
+        # Gradasi atas rata secara horizontal, jadi tepi kiri dan kanan hanya berbeda bila teks menyentuhnya.
+        for y in range(int(cover.height * 0.4)):
+            for x in (0, cover.width - 1):
+                self.assertEqual(cover.getpixel((x, y)), cover.getpixel((2 if x == 0 else x - 2, y)))
+
 
 if __name__ == "__main__":
     unittest.main()
