@@ -27,5 +27,14 @@ class DatasetRowsTest(unittest.TestCase):
             self.assertIn(palette, captions)
 
 
+    def test_limit_sample_covers_every_palette(self) -> None:
+        # Sama dengan rumus sampel LIMIT di kaggle/gen/gen_images.ipynb.
+        rows = build_rows()
+        limit = 40
+        sample = [rows[int(i * len(rows) / limit)] for i in range(limit)]
+        counts = {p: sum(p in r["caption"] for r in sample) for p in PALETTES}
+        self.assertGreaterEqual(min(counts.values()), limit // len(PALETTES) - 2, counts)
+
+
 if __name__ == "__main__":
     unittest.main()

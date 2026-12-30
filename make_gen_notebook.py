@@ -1,8 +1,10 @@
 import json
+
+from coverlib.prompts import NEGATIVE
 def code(s): return {"cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":s.strip("\n").splitlines(True)}
 def md(s): return {"cell_type":"markdown","metadata":{},"source":s.strip("\n").splitlines(True)}
 cells=[
-md("""# Buat gambar dataset gaya komik (SDXL)
+md("""# Buat gambar dataset gaya tinta dan cat air horor (SDXL)
 Accelerator = GPU, Internet = On. Prompt diambil dari GitHub (lavai-rg/komik-benian-lora).
 Gambar disimpan ke `/kaggle/working/images` dan di-zip ke `images.zip`.
 Atur LIMIT di sel kedua (40 untuk uji coba, None untuk semua). Bisa dijalankan ulang: gambar yang sudah ada dilewati."""),
@@ -31,11 +33,11 @@ pipe = StableDiffusionXLPipeline.from_pretrained(
     torch_dtype=torch.float16, variant='fp16', use_safetensors=True).to('cuda')
 pipe.enable_attention_slicing()
 """),
-code("""
+code(f"""
 OUT = '/kaggle/working/images'; os.makedirs(OUT, exist_ok=True)
-NEG = 'photograph, photo, 3d render, text, watermark, signature, border, frame, torn paper, blurry, lowres'
+NEG = {NEGATIVE!r}
 for i, r in enumerate(rows):
-    dst = f"{OUT}/{r['id']}.png"
+    dst = f"{{OUT}}/{{r['id']}}.png"
     if os.path.exists(dst):
         continue
     g = torch.Generator('cuda').manual_seed(1000 + i)
