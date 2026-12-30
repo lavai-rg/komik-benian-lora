@@ -1,7 +1,7 @@
 import unittest
 
 from coverlib.book import parse_book
-from coverlib.prompts import MAX_VARIANTS, TRIGGER, build_cover_prompts
+from coverlib.prompts import MAX_VARIANTS, STYLE, TRIGGER, build_cover_prompts
 
 BOOK = parse_book({
     "slug": "benian", "title": "BENIAN", "genre": "horror", "mood": "eerie",
@@ -27,6 +27,14 @@ class BuildCoverPromptsTest(unittest.TestCase):
         self.assertTrue(prompt.startswith(TRIGGER))
         for part in ("a stilt hut", "coffee plantation", "teal night palette"):
             self.assertIn(part, prompt)
+
+    def test_prompt_skips_long_dataset_style_and_genre(self) -> None:
+        prompt = build_cover_prompts(BOOK, variants=1)[0].prompt
+        self.assertNotIn(STYLE, prompt)
+        self.assertNotIn("horror,", prompt)
+
+    def test_negative_blocks_nudity(self) -> None:
+        self.assertIn("nude", build_cover_prompts(BOOK, variants=1)[0].negative)
 
     def test_different_books_get_different_seeds_namespace(self) -> None:
         other = parse_book({**{

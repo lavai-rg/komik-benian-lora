@@ -12,13 +12,16 @@ TRIGGER = "bntinta"
 # Dijaga pendek: subjek + bidikan + aksen + gaya harus muat dalam batas 77 token CLIP (terpanjang saat ini 69).
 STYLE = ("ink wash and watercolor horror painting, misty fog, deep shadows, negative space, "
          "muted tones with one accent color, loose brush ink lines, wet bleeds, paint drips, single light source")
+# Prompt sampul harus muat 77 token CLIP; sisanya dibuang diam-diam oleh pipeline.
+# Gaya lengkap tidak perlu diulang: LoRA sudah mengikat gaya ke TRIGGER (caption latih tanpa STYLE).
+COVER_STYLE = "ink wash and watercolor painting"
 COMPOSITIONS = (
-    "wide cover composition, empty misty area at the top",
+    "wide shot, empty misty area at the top",
     "medium shot, centered subject, empty area at the top",
 )
 NEGATIVE = ("photograph, photo, 3d render, cgi, digital vector art, clean lines, cartoon, anime, cute, "
             "saturated rainbow colors, gold foil, deckled edge, paper border, white margin, frame, mockup, "
-            "text, letters, signature, watermark, logo, blurry, lowres")
+            "text, letters, signature, watermark, logo, blurry, lowres, nude, naked, nsfw")
 MAX_VARIANTS = 8
 
 
@@ -56,8 +59,8 @@ def build_cover_prompts(book: Book, variants: int) -> list[CoverPrompt]:
             for variant in range(variants):
                 prompts.append(CoverPrompt(
                     id=f"{book.slug}_s{scene_index:02d}_c{comp_index}_v{variant}",
-                    prompt=f"{TRIGGER}, {scene}, {book.palette}, {STYLE}, {composition}, "
-                           f"{book.setting}, {book.genre}, {book.mood}",
+                    prompt=f"{TRIGGER}, {scene}, {book.palette}, {composition}, "
+                           f"{book.setting}, {COVER_STYLE}, {book.mood}",
                     negative=NEGATIVE,
                     seed=base + len(prompts),
                 ))

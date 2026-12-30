@@ -13,6 +13,8 @@ COVER_SIZE = (1600, 2400)
 WEIGHT_BOLD = 800
 WHITE = (247, 245, 238)
 INK = (10, 15, 13)
+# Subjudul cukup besar agar terbaca di thumbnail toko; diperkecil otomatis bila terlalu panjang.
+SUBTITLE_SCALE = 0.05
 
 
 def _fit_size(text: str, measure: Measure, max_width: float, max_size: int) -> int:
@@ -53,7 +55,7 @@ def _load_font(font_path: Path, size: int) -> ImageFont.FreeTypeFont:
 
 def _draw_centered(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont, center_x: int, y: int) -> int:
     width = draw.textlength(text, font=font)
-    draw.text((center_x - width / 2, y), text, font=font, fill=WHITE, stroke_width=max(2, font.size // 40), stroke_fill=INK)
+    draw.text((center_x - width / 2, y), text, font=font, fill=WHITE, stroke_width=max(3, font.size // 25), stroke_fill=INK)
     return y + int(font.size * 1.1)
 
 
@@ -94,7 +96,6 @@ def compose_cover(art: Image.Image, book: Book, font_path: Path, size: tuple[int
         y = _draw_centered(draw, line, title_font, center, y)
 
     if book.subtitle:
-        sub_font = _load_font(font_path, int(width * 0.032))
-        draw.text((margin, y + int(height * 0.005)), book.subtitle, font=sub_font, fill=WHITE,
-                  stroke_width=2, stroke_fill=INK)
+        sub_size = _fit_size(book.subtitle, measure, width - 2 * margin, int(width * SUBTITLE_SCALE))
+        _draw_centered(draw, book.subtitle, _load_font(font_path, sub_size), center, y + int(height * 0.005))
     return cover
