@@ -5,13 +5,13 @@
   "author": "Young Kiray",
   "genre": "gothic horror",
   "mood": "gruesome, nightmarish, tragic",
-  "palette": "blood red accent",
-  "setting": "half a brick tenement in a snowy winter forest, trees growing through the walls, crows, fog, 1932",
+  "palette": "deep crimson accent",
+  "setting": "snowy winter forest with fog and crows, 1932",
   "scenes": [
-    "half of a brick tenement building standing in a snowy forest clearing with trees growing through its walls",
-    "a frozen stag at an open interior door staring in terror at something behind the viewer",
-    "tall bare trees rising through a roofless second floor with crows and hanging pale figures",
-    "a pale man half sunken into rotting floorboards with glassy see-through skin",
-    "a man on his back in the snow with one leg ending in a clean straight edge as fog closes in"
+    "half of a brick tenement in a snowy forest clearing with trees growing through its walls",
+    "a frozen stag standing in an open doorway, staring in terror",
+    "tall bare trees rising through a roofless brick floor, crows on the branches",
+    "a pale man half sunken into rotting floorboards",
+    "a man lying on his back in the snow as fog closes in"
   ]
 }

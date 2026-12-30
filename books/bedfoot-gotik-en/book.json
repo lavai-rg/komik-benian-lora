@@ -6,12 +6,12 @@
   "genre": "gothic horror",
   "mood": "dread, sorrow, secrecy",
   "palette": "deep teal accent",
-  "setting": "1890s farmhouse bedroom at night in upstate New York, phonograph cylinder machine, lamplight",
+  "setting": "1890s upstate New York farmhouse bedroom at night",
   "scenes": [
-    "a naked hunched hairless humanlike creature sitting with its back turned at the foot of a bed in a dark room",
-    "a pale man in a nightshirt curled in a fetal position in bed staring at a crawling hairless creature",
-    "a hunched bloody creature crouching at the end of a dark farmhouse hallway with a lamp glow",
-    "a brass phonograph with a wax cylinder on a bedside table beside a sleeping woman",
-    "an old wooden box of faded yellowed letters and journals tied with string on a table"
+    "a hunched hairless gaunt creature sitting with its back turned at the foot of a bed",
+    "a pale man in a nightshirt curled up in bed, staring in terror",
+    "a hunched bloody creature crouching at the end of a dark farmhouse hallway",
+    "a brass phonograph with a wax cylinder on a bedside table",
+    "an old wooden box of yellowed letters tied with string"
   ]
 }

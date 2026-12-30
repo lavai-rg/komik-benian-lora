@@ -5,13 +5,13 @@
   "author": "Young Kiray",
   "genre": "gothic horror",
   "mood": "isolation, dread, supernatural",
-  "palette": "warm orange lantern accent",
-  "setting": "1950s English country lane with a lone cottage, an empty bus stop, lamp post, winter night",
+  "palette": "burnt orange accent",
+  "setting": "1950s English country lane on a winter night",
   "scenes": [
-    "a grey unmarked single decker bus with no lights stopped under a lone lamp post on a dark country lane",
-    "a man looking from a dark bedroom window at a grey bus waiting at an empty bus stop",
-    "a man with a torch crossing a pitch black country road towards a silent stopped bus",
+    "a grey single decker bus with no lights under a lone lamp post on a dark lane",
+    "a grey bus waiting at an empty country bus stop at night",
+    "a man with a torch crossing a pitch black road towards a stopped bus",
     "a tall gangly black shadow figure with long arms stooping in the aisle of a dark bus",
-    "a young girl with her face in her hands sitting alone on the back seat of a dark bus"
+    "a young girl with her face in her hands alone on the back seat of a dark bus"
   ]
 }
