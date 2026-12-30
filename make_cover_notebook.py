@@ -8,6 +8,8 @@ Ubah `BOOKS` di sel parameter. Setiap buku membaca `books/<slug>/book.json` dari
 Hasil: `/kaggle/working/covers/<slug>/*.png` dan `covers.zip`. Bisa dijalankan ulang; file yang ada dilewati."""),
 code("""
 !pip install -q diffusers transformers accelerate peft safetensors
+# peft terbaru menolak torchao < 0.16 bawaan Kaggle; inferensi tidak butuh torchao, jadi dilepas.
+!pip uninstall -y -q torchao
 import os, subprocess, sys
 REPO = '/kaggle/working/repo'
 if not os.path.isdir(REPO):
