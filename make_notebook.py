@@ -37,7 +37,7 @@ code("""
 """),
 code("""
 # Konfigurasi
-OUTPUT_NAME='komik_benian_sdxl'
+OUTPUT_NAME='bntinta_sdxl'
 STEPS=2000          # naikkan jika gaya masih lemah
 RES=768             # 1024 bisa kehabisan memori di P100; 768 lebih aman
 DIM=32; ALPHA=16
