@@ -1,0 +1,20 @@
+baptism-gotik.png | THE SHEPHERD'S BAPTISM | s00_c1_v0 | a pale smiling pastor in a black robe waist deep in a dark lake
+bestiary-gotik.png | FIELD BESTIARY OF THE BRAMBLE NEBULA | s00_c0_v0 | a tall red skinned humanoid with leaf like spines in a dark corridor
+bluejan-gotik.png | THE BLUE ROOMMATE | s00_c1_v0 | a tall hairless man with pale blue skin in a dark doorway
+chimney-gotik.png | THE GROWL IN CHIMNEY SEVEN | s02_c1_v0 | a patrolman climbing a shaking spiral staircase around a chimney
+chophouse-gotik.png | THE SHORT ORDER | s00_c1_v0 | a tall black hooded creature behind a young cook in a dim kitchen
+cold-gotik.png | WHAT WANTED TO BE WARM | s01_c0_v0 | five pale figures standing in a row on a high balcony
+digger-gotik.png | THE DIGGER NEXT DOOR | s01_c0_v0 | neighbours in pyjamas walking barefoot hand in hand into a vast hole
+floorboards-gotik.png | THE LAKE HOUSE FLOORBOARDS | s01_c0_v0 | a small wooden lake cabin at dusk with one lit window
+icehole-gotik.png | THE HOLES IN THE ICE | s01_c1_v0 | a collapsed orange tent beside a huge ragged hole in the ice
+loop-gotik.png | THE REPEATING HOUR | s02_c1_v0 | a row of wall clocks frozen at the same hour
+minutes-gotik.png | THE MINUTES HE MEASURED | s00_c1_v0 | a hunched pale creature with bulging yellow eyes at the foot of a dark staircase
+mortebella-gotik.png | THE CARETAKER OF THE HOTEL MORTEBELLA | s00_c0_v0 | a grand faded brick hotel with white pillars in a barren desert town
+posters-gotik.png | THE FOUND POSTERS | s01_c1_v0 | a bulletin board covered in pale notices with one white poster
+pryce-gotik.png | THE BLUEPRINTS OF MR. PRYCE | s00_c0_v0 | an observatory blueprint with ink lines squirming off the page
+recovery-gotik.png | WHAT MIRA SAID WHEN SHE WOKE | s02_c1_v0 | a groggy girl in a hospital gown pointing at a dark corner
+redpool-gotik.png | THE LOG OF EXPEDITION 354 | s00_c1_v0 | a small expedition party crossing a pale plain under a huge red sun
+rituals-gotik.png | THE BOOK OF FOUR GAMES | s02_c1_v0 | a ritual doll wrapped in red thread in a white basin
+snatcher-gotik.png | THE SHORE SNATCHER | s00_c1_v0 | a gaunt wild haired woman in a floral dress holding a burlap sack
+sum-gotik.png | THE FIGURE IN THE SUM | s00_c0_v0 | a giant glowing geometric scorpion in a dark lecture hall
+woodshed-gotik.png | THE THING BY THE WOODSHED | s00_c1_v0 | a tall gaunt pale figure sliding its hand along an aluminium shed wall

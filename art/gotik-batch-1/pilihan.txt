@@ -1,0 +1,20 @@
+barefoot-gotik.png | THE BAREFOOT CHILDREN | s03_c0_v0 | a group of pale ghost children with bare feet standing in the snow
+bedfoot-gotik.png | THE HARROW | s00_c1_v0 | a hunched hairless gaunt creature sitting with its back turned at the foot of a bed
+chalk-gotik.png | THE PAVEMENT ARTIST | s00_c1_v0 | a tall horned chalk monster with spiral eyes drawn in bright colours on old flagstones
+coach-gotik.png | THE UNLISTED COACH | s00_c1_v0 | a grey single decker bus with no lights under a lone lamp post on a dark lane
+grove-gotik.png | WHAT GREW IN NUMBER 451 | s00_c0_v0 | half of a brick tenement in a snowy forest clearing with trees growing through its walls
+hatch-gotik.png | WHAT KNOCKS BENEATH | s01_c0_v0 | a closed iron trapdoor in the floor of a lantern-lit tower cabin
+heartbeat-gotik.png | THE HOUSE THAT BEATS | s01_c0_v0 | a vast living cathedral-like building with onion domes and twisted spires
+hollow-gotik.png | THE HOLLOW GUEST | s01_c1_v0 | a tall gaunt creature with stretched skin and needle teeth in a snowy forest
+larkspur-gotik.png | THE HOUSE THAT KEEPS | s00_c0_v0 | a condemned brick house at dusk with a red glow leaking under its front door
+line-gotik.png | THE LINE THAT WAS CUT | s00_c1_v0 | a candlestick telephone on a hall table at night
+mist-gotik.png | THE THIRD CHILD | s02_c1_v0 | three small boys sleeping in a row of narrow beds in a dim nursery
+narrow-gotik.png | THE NARROW ROOM | s00_c0_v0 | a man curled inside a narrow pine box in darkness, hands against the lid
+octopus-gotik.png | THE DRAWING IN THE SILT | s00_c1_v0 | a diver in a brass helmet face to face with a giant dark green octopus
+rain-gotik.png | THE FACE THE RAIN FORGOT | s00_c0_v0 | a very tall figure in a tattered formal suit standing in a flooded street in heavy rain
+stubble-gotik.png | WHAT STANDS IN THE STUBBLE | s00_c0_v0 | a tall scarecrow with a crow's skull head standing in a frosty field
+tenants-gotik.png | THE TENANTS OF CALDER TERRACE | s01_c0_v0 | a lone woman raising her hand at a lit window of a dark brick tenement
+veranda-gotik.png | THE TALL THING AT THE GLASS | s02_c1_v0 | a hunched emaciated creature with thin hanging hair crouching outside a glass door
+waltz-gotik.png | THE WALTZING MAN | s00_c0_v0 | a tall lanky man in an old evening suit dancing down an empty cobbled street
+wheel-gotik.png | THE BRONZE WHEEL | s01_c0_v0 | a huge engraved iron plate with a bronze wheel at its centre set in black rock
+withy-gotik.png | THE WITHY WARDENS | s00_c0_v0 | gaunt grey hollow-eyed figures peering from behind gnarled willow trees at dusk
